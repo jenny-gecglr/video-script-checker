@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location("script_lint", Path(__file__).with_name("script_lint.py"))
+spec = importlib.util.spec_from_file_location("check_script", Path(__file__).with_name("check_script.py"))
 L = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(L)
 

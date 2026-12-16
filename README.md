@@ -9,7 +9,7 @@
 ## See it in ten seconds
 
 ```
-python scripts/script_lint.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
+python scripts/check_script.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
 ```
 
 ```
@@ -60,7 +60,7 @@ A script written with the help of a language model can read well once and still 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","edgeLabelBackground":"#1F3026","tertiaryTextColor":"#C7B3A3"}}}%%
 flowchart LR
-    D["Your draft"]:::cBase --> L["script_lint.py"]:::cTool
+    D["Your draft"]:::cBase --> L["check_script.py"]:::cTool
     E["Your earlier scripts"]:::cBase --> L
     R["Reference texts you must not copy"]:::cBase --> L
     C["limits.json"]:::cBase --> L
@@ -79,7 +79,7 @@ Where the limits come from:
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Georgia, serif","primaryColor":"#1F3026","primaryTextColor":"#C7B3A3","primaryBorderColor":"#8F8E66","lineColor":"#8F8E66","edgeLabelBackground":"#1F3026","tertiaryTextColor":"#C7B3A3"}}}%%
 flowchart LR
-    S["Scripts you already approved"]:::cBase --> K["script_lint.py --calibrate"]:::cTool
+    S["Scripts you already approved"]:::cBase --> K["check_script.py --calibrate"]:::cTool
     K --> J["Suggested ranges"]:::cOut
     J --> Y{"Do you accept them?"}:::cGate
     Y -->|"yes"| F["Save as limits.json"]:::cBase
@@ -108,7 +108,7 @@ The default limits are not universal. They come from one long-video channel, and
 git clone https://github.com/jenny-gecglr/video-script-checker
 cd video-script-checker
 python scripts/selftest.py
-python scripts/script_lint.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
+python scripts/check_script.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
 ```
 
 For your own work, `--previous` and `--reference` take files or folders (`.txt` and `.md`).

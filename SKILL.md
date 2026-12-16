@@ -21,14 +21,14 @@ The principle: anything that can be counted is counted by Python. The model neve
 2. **Agree the limits.** Without a config the defaults apply, and they come from one writer's channel. If the user has approved scripts, run:
 
    ```
-   python ~/.claude/skills/video-script-checker/scripts/script_lint.py --calibrate <approved scripts folder>
+   python ~/.claude/skills/video-script-checker/scripts/check_script.py --calibrate <approved scripts folder>
    ```
 
    Show the suggestion. **Gate:** the user approves the limits before they are saved.
 3. **Run the check.**
 
    ```
-   python ~/.claude/skills/video-script-checker/scripts/script_lint.py <draft> --previous <folder> --reference <folder> --config limits.json --wpm <narrator speed> --allow "<line repeated on purpose>"
+   python ~/.claude/skills/video-script-checker/scripts/check_script.py <draft> --previous <folder> --reference <folder> --config limits.json --wpm <narrator speed> --allow "<line repeated on purpose>"
    ```
 
 4. **Show the raw output**, including the `NOT CHECKED` line. Do not summarise numbers from memory. Then read the opening, closing and images against the earlier scripts yourself and mark that reading as unverified.
