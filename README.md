@@ -4,6 +4,8 @@
 
 **Find the measurable problems in a video script before you record it: flat rhythm, repeated phrases, lines reused from your earlier scripts, copied passages and misplaced calls to action.**
 
+*Python CLI and Claude Code skill*
+
 **Language:** English only. The sentence splitter, the abbreviation list and the call-to-action patterns assume English. With Turkish text it miscounts: `vb.` splits a sentence, `3,5` becomes two words, `İstanbul` and `istanbul` count as different words, and with the default patterns none of the call-to-action lines are found.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
