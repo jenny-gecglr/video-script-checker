@@ -57,7 +57,7 @@ The three files in `examples/` were written for this demo.
 
 **Needs:** Python 3. Nothing else: standard library only.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue) ![Self-test](https://github.com/jenny-gecglr/video-script-checker/actions/workflows/selftest.yml/badge.svg)
 
 ## Try it
 
