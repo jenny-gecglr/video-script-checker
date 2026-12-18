@@ -7,6 +7,8 @@ description: Use when a video or narration script is drafted or revised and the 
 
 The principle: anything that can be counted is counted by Python. The model never estimates a number, and a pass is never presented as a quality verdict.
 
+Language: English only (Turkish text gives false alarms, see the README).
+
 ## Setup check (first run)
 
 | Tool | Check command | If missing |
