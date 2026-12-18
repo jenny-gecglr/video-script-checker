@@ -1,6 +1,6 @@
 # video-script-checker
 
-![video-script-checker](assets/banner.jpg)
+<img src="assets/banner.jpg" alt="video-script-checker" width="770">
 
 **Find the measurable problems in a video script before you record it: flat rhythm, repeated phrases, lines reused from your earlier scripts, copied passages and misplaced calls to action.**
 
@@ -8,7 +8,7 @@
 
 **Language:** English only. The sentence splitter, the abbreviation list and the call-to-action patterns assume English. With Turkish text it miscounts: `vb.` splits a sentence, `3,5` becomes two words, `İstanbul` and `istanbul` count as different words, and with the default patterns none of the call-to-action lines are found.
 
-![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
+Give it a draft and, if you have them, your earlier scripts and the texts you must not copy. It prints PASS or FAIL for each rule, and the sentence or passage behind a failure.
 
 ## See it in ten seconds
 
@@ -54,6 +54,52 @@ RESULT FAIL: 12/20 rules passed
 ```
 
 The three files in `examples/` were written for this demo.
+
+**Needs:** Python 3. Nothing else: standard library only.
+
+![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue)
+
+## Try it
+
+```bash
+git clone https://github.com/jenny-gecglr/video-script-checker
+cd video-script-checker
+python scripts/check_script.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
+```
+
+The last command prints the report shown above and exits with code 1, because 8 of the 20 rules fail on the example draft.
+
+For your own work, `--previous` and `--reference` take files or folders (`.txt` and `.md`).
+
+## Options
+
+| Option | Meaning |
+|---|---|
+| `draft` | The script to check |
+| `--previous PATH...` | Your earlier scripts. The draft itself is skipped if it is in the folder |
+| `--reference PATH...` | Texts you must not copy from |
+| `--config FILE` | JSON that overrides the defaults; `null` switches a rule off |
+| `--allow LINE` | A line you repeat on purpose; repeatable |
+| `--wpm N` | Your narrator's words per minute, used for the 30-second rule. Default 150, a placeholder |
+| `--json` | Results as JSON |
+| `--print-config` | Print all default limits |
+| `--calibrate PATH...` | Suggest limits from approved scripts |
+
+Exit codes: 0 passed, 1 failed, 2 input error.
+
+A config only needs the groups you change. Merging is one level deep: a nested object such as `first_position_pct` replaces the whole default object, so list every name you still want.
+
+```json
+{"rhythm": {"average_max": 14, "longest_max": 40}, "cta": {"first_position_pct": {"subscribe": [15, 25]}}}
+```
+
+## Use it as a Claude Code skill
+
+```
+git clone https://github.com/jenny-gecglr/video-script-checker ~/.claude/skills/video-script-checker
+```
+
+Then ask Claude Code to check your script. `SKILL.md` tells it to show the raw output, to ask before it edits your script or changes a limit, and to stop after two rounds.
 
 ## Why this exists
 
@@ -105,47 +151,6 @@ The five groups of rules:
 | `cta` | No request in the first 30 seconds, where the first and last request sit, how many there are, and that the script does not end on one |
 
 The default limits are not universal. They come from one long-video channel, and other channels differ a lot in sentence length. Use `--calibrate` or set your own.
-
-## Quick start
-
-```
-git clone https://github.com/jenny-gecglr/video-script-checker
-cd video-script-checker
-python scripts/selftest.py
-python scripts/check_script.py examples/draft_02.txt --previous examples/earlier_01.txt --reference examples/reference.txt
-```
-
-For your own work, `--previous` and `--reference` take files or folders (`.txt` and `.md`).
-
-## Options
-
-| Option | Meaning |
-|---|---|
-| `draft` | The script to check |
-| `--previous PATH...` | Your earlier scripts. The draft itself is skipped if it is in the folder |
-| `--reference PATH...` | Texts you must not copy from |
-| `--config FILE` | JSON that overrides the defaults; `null` switches a rule off |
-| `--allow LINE` | A line you repeat on purpose; repeatable |
-| `--wpm N` | Your narrator's words per minute, used for the 30-second rule. Default 150, a placeholder |
-| `--json` | Results as JSON |
-| `--print-config` | Print all default limits |
-| `--calibrate PATH...` | Suggest limits from approved scripts |
-
-Exit codes: 0 passed, 1 failed, 2 input error.
-
-A config only needs the groups you change. Merging is one level deep: a nested object such as `first_position_pct` replaces the whole default object, so list every name you still want.
-
-```json
-{"rhythm": {"average_max": 14, "longest_max": 40}, "cta": {"first_position_pct": {"subscribe": [15, 25]}}}
-```
-
-## Use it as a Claude Code skill
-
-```
-git clone https://github.com/jenny-gecglr/video-script-checker ~/.claude/skills/video-script-checker
-```
-
-Then ask Claude Code to check your script. `SKILL.md` tells it to show the raw output, to ask before it edits your script or changes a limit, and to stop after two rounds.
 
 ## What makes it different
 
