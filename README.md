@@ -10,6 +10,8 @@
 
 Give it a draft and, if you have them, your earlier scripts and the texts you must not copy. It prints PASS or FAIL for each rule, and the sentence or passage behind a failure.
 
+**Needs:** Python 3. Nothing else: standard library only.
+
 ## See it in ten seconds
 
 ```
@@ -54,8 +56,6 @@ RESULT FAIL: 12/20 rules passed
 ```
 
 The three files in `examples/` were written for this demo.
-
-**Needs:** Python 3. Nothing else: standard library only.
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-8A2BE2) ![Language: Python](https://img.shields.io/badge/language-Python-blue) ![Self-test](https://github.com/jenny-gecglr/video-script-checker/actions/workflows/selftest.yml/badge.svg)
 
